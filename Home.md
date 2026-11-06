@@ -24,9 +24,9 @@ Open the release page, expand **Assets**, and download `uuu.exe`.
   > Refer to your machine's hardware user manual to set up Serial Download Mode.
 
 
-4. Connect the board to the PC with the USB cable and connect the serial debug connector.
+4. Connect the board to the PC using the USB cable. To view the boot logs, the serial debug connector can also be connected.
 5. Power on the board.
-6. Open Command Prompt in the folder and verify the board is detected:
+6. Open Command Prompt in the folder created in step 1 and verify that the board is detected:
 
    ```
    uuu.exe -lsusb
