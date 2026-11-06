@@ -32,7 +32,7 @@ Open the release page, expand **Assets**, and download `uuu.exe`.
    uuu.exe -lsusb
    ```
 
-   The board is detected if the output shows `MX93` with `SDPS:`.
+   >The board is detected if it appears in the output list with its SoC name and a protocol entry such as `SDPS:`.
 
 7. Flash the bootloader and image to the eMMC:
 
@@ -42,13 +42,4 @@ Open the release page, expand **Assets**, and download `uuu.exe`.
 
 8. Wait until UUU reports **Success**.
 
-### Booting from eMMC
-
-1. Power off the board.
-2. Set switch **S2** to eMMC boot mode.
-
-   | B4 | B3 | B2 | B1 | Boot Mode             |
-   |----|----|----|----|-----------------------|
-   | 1  | 0  | 0  | 0  | uSDHC1 8-bit eMMC 5.1 |
-
-3. Power on the board. It now boots from the eMMC.
+>Flashing is now complete
