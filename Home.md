@@ -14,12 +14,41 @@ Welcome to the EMMC-FLASHING-NXP wiki!
 
 Open the release page, expand **Assets**, and download `uuu.exe`.
 
-> Put the iMX93 CALIXTO VERSA board into Serial Download(USB1) mode. 
+### Flashing Procedure
 
-| B1    |  B2   |  B3   |  B4   |        Boot Mode         |
-|-------|-------|-------|-------|--------------------------|
-| 1     |  0    |  0    |  0    | uSDHC1 8-bit eMMC 5.1    |
+1. Copy `uuu.exe`, `flash.bin` and `<rootfs>.wic.zst` into the same folder on the Windows PC.
+2. Power off the board and remove the SD card from the card slot.
+3. Set switch **S2** to Serial Download mode.
 
-> Remove SD card before flashing.
+   | B4 | B3 | B2 | B1 |     Boot Mode          |
+   |----|----|----|----|------------------------|
+   | 0  | 0  | 1  | 0  |  Serial Download(USB1) |
+
+4. Connect the board to the PC with the USB cable and connect the serial debug connector.
+5. Power on the board.
+6. Open Command Prompt in the folder and verify the board is detected:
+
+`uuu.exe -lsusb`
+
+   The board is detected if the output shows `MX93` with `SDPS:`.
+
+7. Flash the bootloader and image to the eMMC:
+
+`uuu.exe -b emmc_all flash.bin <rootfs>.wic.zst`
+
+8. Wait until UUU reports **Success**.
+
+### Booting from eMMC
+
+1. Power off the board.
+2. Set switch **S2** to eMMC boot mode.
+
+   | B4 | B3 | B2 | B1 |      Boot Mode         |
+   |----|----|----|----|------------------------|
+   | 1  | 0  | 0  | 0  | uSDHC1 8-bit eMMC 5.1  |
+
+3. Power on the board. It now boots from the eMMC.
+
+
 
  
