@@ -37,9 +37,9 @@ Open the release page, expand **Assets**, and download `uuu.exe`.
 7. Flash the bootloader and image to the eMMC:
 
    ```
-   uuu.exe -b emmc_all flash.bin <rootfs>.wic.zst
+   uuu.exe -b emmc_all <Bootloader>.bin <rootfs>.wic.zst
    ```
 
 8. Wait until UUU reports **Success**.
 
->Flashing is now complete
+   >Flashing is now complete. Proceed to the eMMC booting steps to boot the board from the eMMC.
