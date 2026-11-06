@@ -8,29 +8,21 @@ The eMMC flashing procedure requires the NXP Universal Update Utility (UUU) tool
 
 - Windows 10 or later PC
 - Free USB port and USB cable to connect the board
-- Serial terminal software (Tera Term) to view the debug console
+- Serial terminal software (Tera Term) can be used to view the debug console
 
-**<ins>Downloading UUU on Windows </ins>**
+**<ins>Download UUU on Windows </ins>**
 
 Open the release page, expand **Assets**, and download `uuu.exe`.
 
 ### Flashing Procedure
 
-  > [!NOTE]
-  > Select the bootloader image from the table below that matches your board variant (1GB or 2GB), and use it in the flashing procedure.
-
-   |  Machine                 |     bootloader                                            |
-   |--------------------------|-----------------------------------------------------------|
-   |  iMX93 CALIXTO VERSA 1GB | imx-boot-imx93-calixto-versa_1gb-sd.bin-flash_singleboot  |
-   |  iMX93 CALIXTO VERSA 2GB | imx-boot-imx93-calixto-versa_2gb-sd.bin-flash_singleboot  |
-
-1. Copy `uuu.exe`, `bootloader` and `<rootfs>.wic.zst` into the same folder on the Windows PC.
+1. Copy `uuu.exe`, `Bootloader` and `<rootfs>.wic.zst` into the same folder on the Windows PC.
 2. Power off the board and remove the SD card from the card slot.
-3. Set switch **S2** to Serial Download mode.
+3. Set the board into Serial Download mode.
 
-   | B4 | B3 | B2 | B1 | Boot Mode              |
-   |----|----|----|----|------------------------|
-   | 0  | 0  | 1  | 0  | Serial Download (USB1) |
+  > [!NOTE]
+  > Refer to your machine's hardware user manual to set up Serial Download Mode.
+
 
 4. Connect the board to the PC with the USB cable and connect the serial debug connector.
 5. Power on the board.
