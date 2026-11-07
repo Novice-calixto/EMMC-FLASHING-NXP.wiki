@@ -124,7 +124,7 @@ Verify the installation:
 > If UUU was installed using Method 2, run it from the current folder as `sudo ./uuu` instead of `sudo uuu`.
   
 4. Wait until UUU reports **Success**.
-
+<a id="detected-chip-names"></a>
 ### <ins>Detected Chip Names</ins>
 
 >The `-lsusb` output lists the connected board with its chip name under **Chip** and a protocol entry such as `SDPS:` under **Pro**. The chip name for each machine is listed below.
