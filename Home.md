@@ -131,9 +131,9 @@ Verify the installation:
 
   | Machine                      | Chip Name    |
   |------------------------------|--------------|	
-  |i.MX6ULL CALIXTO TINY SOM     | MX6UL        |
+  |i.MX6ULL CALIXTO TINY SOM     | MX6ULL        |
   |i.MX93 CALIXTO VERSA SOM      | MX93         |
-  |i.MX8MP CALIXTO OPTIMA SOM    | MX8MP        |
+  |i.MX8MP CALIXTO OPTIMA SOM    | MX865        |
   |i.MX95 CALIXTO OPTIMA SOM     | MX95         |
 
 >Flashing is now complete. Proceed to the eMMC booting steps to boot the board from the eMMC.
