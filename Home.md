@@ -106,7 +106,7 @@ Verify the installation:
    ```
       sudo uuu -lsusb
       ```
->The board is detected if it is listed in the output with its Chip name. Refer to the [detected chip names](#detected-chip-names) table for the chip name of each machine.
+>The board is detected if it is listed in the output with its Chip name. Refer to the [Detected Chip Names](#detected-chip-names) table for the chip name of each machine.
 
 3. Flash the eMMC using one of the following commands. 
    Bootloader only:
