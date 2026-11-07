@@ -39,12 +39,12 @@ Open the release page, expand **Assets**, and download `uuu.exe`.
    Bootloader only:
    
    ```
-   uuu.exe -b emmc <Bootloader>.bin
+   uuu.exe -b emmc <Bootloader>
    ```
    Bootloader and root filesystem image:
 
    ```
-   uuu.exe -b emmc_all <Bootloader>.bin <rootfs>.wic.zst
+   uuu.exe -b emmc_all <Bootloader> <rootfs>.wic.zst
    ```
 
 8. Wait until UUU reports **Success**.
