@@ -6,10 +6,10 @@ This page describes how to flash the bootloader and root filesystem image into t
 
 ### <ins>Host Requirements</ins>
 
-| Hosts   | Operating system	           |
+| Hosts   | Operating system	   |
 |---------|------------------------|	
-|Ubuntu   | Ubuntu 20.04 or later  |
 |Windows  | Windows 10 or later    |
+|Ubuntu   | Ubuntu 20.04 or later  |
 
 ### <ins>Required Files</ins>
 
@@ -58,44 +58,48 @@ Verify the installation:
 >These steps are the same for Windows and Ubuntu hosts.
 
 1. Power off the board and remove the SD card from the card slot.
-2. Set the board to Serial Download Mode as described in your machine's hardware user manual.
-3. Connect the board to the host PC using the USB cable.
+2. Set the board into Serial Download mode.
 
 > [!NOTE]
-> Ensure the USB cable is connected to the USB port of the board that supports Serial Download Mode. Refer to your machine's hardware user manual to identify the correct port.
+> Refer to the machine’s Hardware User Manual for the Serial Download Mode boot settings and to identify the USB port of the board that supports this mode.
 
-4. To view the flash logs, connect the serial debug connector to the host PC and open the serial terminal.
-5. Power on the board.
+3. Power on the board.
+4. Connect the board to the host PC using the USB cable, on the USB port that supports Serial Download Mode.
+5. To view the flash logs, the serial debug connector can also be connected.
+
 
 ## 4. Flash the eMMC
 
 **<ins>Windows Host</ins>**
 
-1. Create a folder and copy uuu.exe, `Bootloader` and `<rootfs>.wic.zst` into it.  
+1. Create a folder and copy the downloaded uuu.exe, `Bootloader` and `<rootfs>.wic.zst` into it.  
 2. Open Command Prompt in that folder and verify that the board is detected:
 
    ```
       uuu.exe -lsusb
       ```
 
+>The board is detected if it is listed in the output with its Chip name. Refer to the [Detected Chip Names](#detected-chip-names) table for the chip name of each machine.
+
 3. Flash the eMMC using one of the following commands.
 
    Bootloader only:
 
    ```
-   sudo uuu -b emmc <Bootloader>
-   ```
+      uuu.exe -b emmc <Bootloader>
+      ```
 
    Bootloader and root filesystem image:
 
    ```
-   sudo uuu -b emmc_all <Bootloader> <rootfs>.wic.zst
-   ```
+      uuu.exe -b emmc_all <Bootloader> <rootfs>.wic.zst
+      ```
 
 **<ins>Ubuntu Host</ins>**
 
-1. Create a folder and copy uuu.exe, `Bootloader` and `<rootfs>.wic.zst` into it. If UUU was installed using Method 2, copy the uuu binary into the same folder.
-2. Open Command Prompt in that folder and verify that the board is detected:
+1. Create a folder on the Ubuntu PC and copy `<Bootloader>` and `<rootfs>.wic.zst` into it. If UUU was installed using Method 2, copy the `uuu` binary into the same folder.
+2. Open a terminal in that folder and verify that the board is detected:
+
    ```
       sudo uuu -lsusb
       ```
@@ -104,22 +108,22 @@ Verify the installation:
    Bootloader only:
 
    ```
-      sudo uuu -b emmc <bootloader>
+      sudo uuu -b emmc <Bootloader>
       ```
 
    Bootloader and root filesystem image:
 
    ```
-      sudo uuu -b emmc_all <bootloader>.bin <rootfs>.wic.zst
+      sudo uuu -b emmc_all <Bootloader> <rootfs>.wic.zst
       ```
 >[!NOTE] 
 > If UUU was installed using Method 2, run it from the current folder as `sudo ./uuu` instead of `sudo uuu`.
   
 4. Wait until UUU reports **Success**.
 
-**<ins>Verify Board Detection</ins>**
+### <ins>Detected Chip Names</ins>
 
-The board is detected if it appears in the `-lsusb` output with its Chip name and a protocol entry such as `SDPS`:.
+>The `-lsusb` output lists the connected board with its chip name under **Chip** and a protocol entry such as `SDPS:` under **Pro**. The chip name for each machine is listed below.
 
   | Machine                      | Chip Name    |
   |------------------------------|--------------|	
