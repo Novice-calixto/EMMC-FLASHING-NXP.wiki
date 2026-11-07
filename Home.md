@@ -21,7 +21,7 @@ Open the release page, expand **Assets**, and download `uuu.exe`.
 3. Set the board into Serial Download mode.
 
   > [!NOTE]
-  > Refer to your machine's hardware user manual to set up Serial Download Mode.
+  > Ensure the USB cable is connected to the USB port of the board that supports Serial Download Mode. Refer to your machine's hardware user manual to set up USB Serial Download Mode.
 
 
 4. Connect the board to the PC using the USB cable. To view the boot logs, the serial debug connector can also be connected.
@@ -34,7 +34,14 @@ Open the release page, expand **Assets**, and download `uuu.exe`.
 
    >The board is detected if it appears in the output list with its SoC name and a protocol entry such as `SDPS:`.
 
-7. Flash the bootloader and image to the eMMC:
+7. Flash the image to the eMMC using one of the following commands.
+ 
+   Bootloader only:
+   
+   ```
+   uuu.exe -b emmc <Bootloader>.bin
+   ```
+   Bootloader and root filesystem image:
 
    ```
    uuu.exe -b emmc_all <Bootloader>.bin <rootfs>.wic.zst
