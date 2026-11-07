@@ -7,16 +7,16 @@ This page describes how to flash the bootloader and root filesystem image into t
 ### <ins>Host Requirements</ins>
 
 | Hosts   | Operating system	           |
-|---------|--------------------------------|	
-|Ubuntu   | Ubuntu 20.04 or later (64-bit) |
-|Windows  | Windows 10 or later (64-bit)   |
+|---------|------------------------|	
+|Ubuntu   | Ubuntu 20.04 or later  |
+|Windows  | Windows 10 or later    |
 
 ### <ins>Required Files</ins>
 
-| File              | 	Description                                     |
-|-------------------|---------------------------------------------------|	
-| Bootloader        | Bootloader image for the machine                  |
-| <rootfs>.wic.zst  | Root filesystem disk image for the machine.       |
+| File               | 	Description                                   |
+|--------------------|------------------------------------------------|	
+|    Bootloader      | Bootloader image for the machine               |
+|`<rootfs>.wic.zst`  | Root filesystem disk image for the machine.    |
 
 ## 2. Install UUU Tool
 
@@ -51,7 +51,7 @@ Verify the installation:
    uuu -h
    ```
 
-> Successful Installation: It displays the help menu for NXP mfgtools uuu (Universal Update Utility), listing version info, usage syntax, command-line flags, and supported targets.
+> If the installation is successful, the command displays the UUU help menu, including the version information, usage syntax, command-line options and supported targets.
 
 ## 3. Prepare the Board
 
@@ -77,18 +77,19 @@ Verify the installation:
    ```
       uuu.exe -lsusb
       ```
+
 3. Flash the eMMC using one of the following commands.
 
    Bootloader only:
 
    ```
-   sudo uuu -b emmc <Bootloader>.bin
+   sudo uuu -b emmc <Bootloader>
    ```
 
    Bootloader and root filesystem image:
 
    ```
-   sudo uuu -b emmc_all <Bootloader>.bin <rootfs>.wic.zst
+   sudo uuu -b emmc_all <Bootloader> <rootfs>.wic.zst
    ```
 
 **<ins>Ubuntu Host</ins>**
@@ -98,11 +99,12 @@ Verify the installation:
    ```
       sudo uuu -lsusb
       ```
+
 3. Flash the eMMC using one of the following commands. 
    Bootloader only:
 
    ```
-      sudo uuu -b emmc <bootloader>.bin
+      sudo uuu -b emmc <bootloader>
       ```
 
    Bootloader and root filesystem image:
@@ -113,6 +115,8 @@ Verify the installation:
 >[!NOTE] 
 > If UUU was installed using Method 2, run it from the current folder as `sudo ./uuu` instead of `sudo uuu`.
   
+4. Wait until UUU reports **Success**.
+
 **<ins>Verify Board Detection</ins>**
 
 The board is detected if it appears in the `-lsusb` output with its Chip name and a protocol entry such as `SDPS`:.
